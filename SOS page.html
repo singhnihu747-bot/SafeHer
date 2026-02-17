@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SafeHer Emergency</title>
+
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#ff416c">
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🚨 SafeHer Emergency</h1>
+  <p>Your personal safety partner 💖</p>
+  <button id="installBtn" onclick="installApp()" style="display:none">
+    Install App 📲
+</div>
+
+<div class="mainCards">
+
+  <!-- SOS CARD -->
+  <div class="box sosBox">
+
+    <button id="sos">🚨 SEND SOS</button>
+    <p id="status"></p>
+
+    <button onclick="startListening()">🎤 Start Voice SOS</button>
+    <button onclick="stopListening()">🛑 Stop</button>
+  
+</button>
+
+    <h2>Emergency Contacts</h2>
+
+    <input id="contactName" placeholder="Name">
+    <input id="contactPhone" placeholder="+91XXXXXXXXXX">
+    <button onclick="addContact()">Add Contact</button>
+
+    <ul id="contactList"></ul>
+
+  </div>
+
+
+  <!-- MAP CARD -->
+  <div class="box mapBox">
+    <div class="content">
+    <h2>Navigate with confidence</h2>
+
+    <input id="source" placeholder="Enter Source">
+    <input id="destination" placeholder="Enter Destination">
+    <button onclick="openSafeRoute()">Find Safe Route</button>
+    <p style="margin-top:15px;font-size:14px;color:#666;">
+      Opens OpenStreetMap with safest route preview
+    </p>
+    </div>
+  </div>
+  
+</div>
+
+
+<script src="app.js"></script>
+<script src="server.js"></script>
+<script src="voicescript.js"></script>
+<script src="service-worker.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+
+if(!localStorage.getItem("visited")){
+  alert("Welcome to SafeHer 💖 Allow location & install shortcut.");
+  localStorage.setItem("visited",true);
+}
+</script>
+
+</body>
+</html>

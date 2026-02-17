@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register</title>
+
+<!-- SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+}
+
+.main{
+    display:flex;
+    height:100vh;
+}
+
+.image{
+    width:50%;
+    background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url("register image.png") center/cover no-repeat;
+    padding:60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.tagline{
+    color:#F2C94C;
+    font-size:32px;
+    font-weight:bold;
+    max-width:400px;
+    text-shadow:0 0 15px rgba(0,0,0,0.7);
+}
+
+.shortcut{
+    margin-top:20px;
+    font-size:22px;
+    background:rgba(240,231,231,0.4);
+    padding:10px 15px;
+    border-radius:8px;
+    width:fit-content;
+    position:relative;
+    top:160px;
+}
+
+.right{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f5f5f5;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    width:320px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+    outline:none;
+}
+
+input:focus{
+    border-color:#F2C94C;
+    box-shadow:0 0 5px rgba(242,201,76,0.5);
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    background:#F2C94C;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#d9b13f;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+<div class="image">
+<div class="tagline">
+Because Every Journey Should End <br>
+<b>SAFELY</b>
+</div>
+
+<div class="shortcut">
+Women Helpline: 1091 <br>
+Emergency: 112
+</div>
+</div>
+
+<div class="right">
+<div class="container">
+<h2>You are not alone.<br>Help is one tap away!!</h2>
+
+<input id="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password">
+
+<button id="btn" onclick="register()">Register</button>
+</div>
+</div>
+
+</div>
+
+<script>
+function register(){
+
+const email = document.getElementById("email").value.trim();
+const pass = document.getElementById("pass").value.trim();
+
+if(!email || !pass){
+    Swal.fire("Error", "Please fill all fields", "warning");
+    return;
+}
+
+document.getElementById("btn").disabled = true;
+
+fetch("/register",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email,password:pass})
+})
+
+.then(res => res.text())
+.then(msg => {
+
+Swal.fire({
+    title:"Success 🎉",
+    text: msg || "Thanks for registering!",
+    icon:"success",
+    confirmButtonText: "OK"
+})
+.then(()=>{
+  window.location.href = "SOS page.html";
+});
+
+confetti({
+    particleCount:150,
+    spread:90,
+    origin:{y:0.6}
+});
+
+document.getElementById("btn").disabled = false;
+
+})
+.catch(()=>{
+Swal.fire("Error","Server error. Try again later","error");
+document.getElementById("btn").disabled = false;
+});
+// Register success ke baad
+showInstallPopup();
+
+}
+</script>
+
+</body>
+</html>
